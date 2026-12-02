@@ -31,4 +31,8 @@ export const routes: Routes = [
     path: 'menu-principal',
     loadComponent: () => import('./menu-principal/menu-principal.page').then((m) => m.MenuPrincipalPage),
   },
+  {
+    path: 'conectividad',
+    loadComponent: () => import('./conectividad/conectividad.page').then((m) => m.ConectividadPage),
+  },
 ];

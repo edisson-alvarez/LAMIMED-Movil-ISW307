@@ -1,20 +1,42 @@
+
 import { bootstrapApplication } from '@angular/platform-browser';
+
 import {
   RouteReuseStrategy,
   provideRouter,
   withComponentInputBinding,
   withPreloading,
-  PreloadAllModules,
+  PreloadAllModules
 } from '@angular/router';
-import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
+
+import {
+  IonicRouteStrategy,
+  provideIonicAngular
+} from '@ionic/angular';
+
+import { IonicStorageModule } from '@ionic/storage-angular';
+import { importProvidersFrom } from '@angular/core';
 
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    {
+      provide: RouteReuseStrategy,
+      useClass: IonicRouteStrategy
+    },
+
     provideIonicAngular(),
-    provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
-  ],
+
+    importProvidersFrom(
+      IonicStorageModule.forRoot()
+    ),
+
+    provideRouter(
+      routes,
+      withPreloading(PreloadAllModules),
+      withComponentInputBinding()
+    )
+  ]
 });
